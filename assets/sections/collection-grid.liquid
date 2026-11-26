@@ -1,0 +1,77 @@
+<div class="collection-grid page-width">
+
+  {% if section.settings.show_sort %}
+  <div class="collection-toolbar">
+    <p class="collection-count">{{ collection.products_count }} products</p>
+    <div class="collection-sort">
+      <label for="SortBy" class="sr-only">Sort by</label>
+      <select id="SortBy" name="sort_by" onchange="window.location.search='?sort_by='+this.value">
+        <option value="manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>Featured</option>
+        <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+        <option value="title-ascending" {% if collection.sort_by == 'title-ascending' %}selected{% endif %}>A–Z</option>
+        <option value="title-descending" {% if collection.sort_by == 'title-descending' %}selected{% endif %}>Z–A</option>
+        <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Price: Low–High</option>
+        <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Price: High–Low</option>
+        <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+      </select>
+    </div>
+  </div>
+  {% endif %}
+
+  {% paginate collection.products by section.settings.products_per_page %}
+    <div class="product-grid product-grid--collection">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <p class="collection-empty">No products found in this collection.</p>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <div class="pagination">
+        {{ paginate | default_pagination }}
+      </div>
+    {% endif %}
+  {% endpaginate %}
+
+</div>
+
+<style>
+.collection-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 0 20px; border-bottom: 1px solid var(--line-dark); margin-bottom: 32px;
+}
+.collection-count { font-size: .875rem; opacity: .5; margin: 0; }
+.collection-sort select {
+  appearance: none; background: none;
+  border: 1.5px solid var(--line-dark); padding: 8px 32px 8px 12px;
+  font-family: inherit; font-size: .875rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231c1c1b' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+}
+.product-grid--collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 32px;
+}
+.collection-empty { grid-column: 1/-1; text-align: center; padding: 60px 0; opacity: .4; }
+.pagination { display: flex; justify-content: center; gap: 8px; padding: 48px 0 24px; }
+.pagination a, .pagination em {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border: 1.5px solid var(--line-dark);
+  text-decoration: none; color: var(--ink); transition: background .2s;
+}
+.pagination em { background: var(--ink); color: var(--cream); border-color: var(--ink); font-style: normal; }
+.pagination a:hover { background: var(--cream); }
+</style>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filters", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+{% comment %}
+  Renders a product card.
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+
+<div class="product-card">
+  <a href="{{ product.url }}" class="product-card__image-wrap">
+    {% if product.featured_image %}
+      <img
+        src="{{ product.featured_image | image_url: width: 600 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        width="600"
+        height="{{ 600 | divided_by: product.featured_image.aspect_ratio | round }}"
+        loading="lazy"
+        class="product-card__image"
+      >
+      {% if product.images[1] %}
+        <img
+          src="{{ product.images[1] | image_url: width: 600 }}"
+          alt="{{ product.images[1].alt | default: product.title | escape }}"
+          width="600"
+          height="{{ 600 | divided_by: product.images[1].aspect_ratio | round }}"
+          loading="lazy"
+          class="product-card__image product-card__image--hover"
+        >
+      {% endif %}
+    {% else %}
+      <div class="product-card__placeholder">{{ product.title | truncate: 1, '' }}</div>
+    {% endif %}
+
+    {% unless product.available %}
+      <span class="product-card__badge product-card__badge--sold-out">Sold out</span>
+    {% endunless %}
+    {% if product.compare_at_price_max > product.price %}
+      <span class="product-card__badge product-card__badge--sale">Sale</span>
+    {% endif %}
+  </a>
+
+  <div class="product-card__info">
+    <a href="{{ product.url }}" class="product-card__title">{{ product.title }}</a>
+    <div class="product-card__price">
+      {% if product.compare_at_price_max > product.price %}
+        <s class="product-card__price-compare">{{ product.compare_at_price_max | money }}</s>
+      {% endif %}
+      <span class="product-card__price-current">{{ product.price | money }}</span>
+    </div>
+    {% if product.variants.size > 1 %}
+      <p class="product-card__variants">{{ product.variants.size }} options</p>
+    {% endif %}
+  </div>
+
+  <button
+    class="product-card__qv"
+    data-quick-view
+    data-product-id="{{ product.handle }}"
+    aria-label="Quick view {{ product.title | escape }}"
+  >
+    Quick view
+  </button>
+</div>

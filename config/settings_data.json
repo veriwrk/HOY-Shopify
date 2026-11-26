@@ -1,0 +1,15 @@
+{
+  "current": {
+    "color_ink": "#1c1c1b",
+    "color_cream": "#f2eee5",
+    "color_blue": "#1558d6",
+    "color_acid": "#d8ff4f",
+    "color_red": "#c63228",
+    "color_gold": "#b08d57",
+    "logo_width": 120,
+    "font_size_base": 16,
+    "cart_drawer_enabled": true,
+    "social_instagram": "https://instagram.com/houseofyeshua"
+  },
+  "presets": {}
+}

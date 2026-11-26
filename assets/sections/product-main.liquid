@@ -1,0 +1,182 @@
+<div class="product-main page-width" itemscope itemtype="http://schema.org/Product">
+
+  <div class="product-main__gallery">
+    {% if product.featured_image %}
+      <div class="product-gallery">
+        <img
+          id="product-featured-image"
+          src="{{ product.featured_image | image_url: width: 800 }}"
+          alt="{{ product.featured_image.alt | escape }}"
+          width="800"
+          height="{{ 800 | divided_by: product.featured_image.aspect_ratio | round }}"
+          itemprop="image"
+        >
+        {% if product.images.size > 1 %}
+          <div class="product-thumbnails">
+            {% for image in product.images %}
+              <button
+                class="product-thumb{% if forloop.first %} active{% endif %}"
+                data-src="{{ image | image_url: width: 800 }}"
+                aria-label="{{ image.alt | default: product.title | escape }}"
+              >
+                <img src="{{ image | image_url: width: 120 }}" alt="{{ image.alt | escape }}" width="120" height="120" loading="lazy">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product-main__info">
+    <p class="product-vendor">{{ product.vendor }}</p>
+    <h1 class="product-title" itemprop="name">{{ product.title }}</h1>
+
+    <div class="product-price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+      <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code }}">
+      <meta itemprop="availability" content="{% if product.available %}InStock{% else %}OutOfStock{% endif %}">
+      {% if product.compare_at_price_max > product.price %}
+        <s class="product-price__compare">{{ product.compare_at_price_max | money }}</s>
+      {% endif %}
+      <span class="product-price__current" itemprop="price" content="{{ product.price | divided_by: 100.0 }}">
+        {{ product.price | money }}
+      </span>
+    </div>
+
+    {% if product.variants.size > 1 %}
+      <div class="product-options">
+        {% for option in product.options_with_values %}
+          <fieldset class="product-option">
+            <legend>{{ option.name }}</legend>
+            <div class="product-option__values">
+              {% for value in option.values %}
+                <label class="product-option__value">
+                  <input
+                    type="radio"
+                    name="{{ option.name }}"
+                    value="{{ value }}"
+                    {% if forloop.first %}checked{% endif %}
+                    data-option-index="{{ forloop.parentloop.index0 }}"
+                  >
+                  <span>{{ value }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% form 'product', product, data-atc-form: '' %}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button
+        type="submit"
+        class="btn btn--primary btn--full"
+        {% unless product.available %}disabled{% endunless %}
+      >
+        {% if product.available %}Add to Bag{% else %}Sold out{% endif %}
+      </button>
+    {% endform %}
+
+    {% if product.description != blank %}
+      <div class="product-description rte" itemprop="description">
+        {{ product.description }}
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<style>
+.product-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+@media (max-width: 767px) {
+  .product-main { grid-template-columns: 1fr; gap: 32px; }
+}
+.product-gallery img {
+  width: 100%; aspect-ratio: 1; object-fit: cover;
+  display: block;
+}
+.product-thumbnails {
+  display: flex; gap: 8px; margin-top: 12px;
+}
+.product-thumb {
+  border: 2px solid transparent; background: none; cursor: pointer; padding: 0;
+  transition: border-color .2s;
+}
+.product-thumb.active,
+.product-thumb:hover { border-color: var(--ink); }
+.product-thumb img { display: block; width: 72px; height: 72px; object-fit: cover; }
+
+.product-vendor {
+  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink); opacity: .5; margin: 0 0 8px;
+}
+.product-title { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0 0 16px; }
+.product-price {
+  font-size: 1.25rem; font-weight: 700; margin-bottom: 24px;
+  display: flex; gap: 12px; align-items: center;
+}
+.product-price__compare { opacity: .4; font-weight: 400; }
+.product-option { border: none; padding: 0; margin: 0 0 20px; }
+.product-option legend { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+.product-option__values { display: flex; gap: 8px; flex-wrap: wrap; }
+.product-option__value input { display: none; }
+.product-option__value span {
+  display: block; padding: 8px 16px;
+  border: 1.5px solid var(--line-dark);
+  font-size: .875rem; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.product-option__value input:checked + span {
+  border-color: var(--ink); background: var(--ink); color: var(--cream);
+}
+.btn--full { width: 100%; margin-bottom: 20px; }
+.product-description { margin-top: 32px; line-height: 1.7; }
+.rte h1,.rte h2,.rte h3,.rte h4 { margin: 1em 0 .5em; }
+.rte ul,.rte ol { padding-left: 1.5em; }
+</style>
+
+<script>
+(function() {
+  // Thumbnail gallery swap
+  document.querySelectorAll('.product-thumb').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var featured = document.getElementById('product-featured-image');
+      if (featured) featured.src = btn.dataset.src;
+      document.querySelectorAll('.product-thumb').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  // Variant selector — update hidden id input
+  var product = {{ product | json }};
+  var variantInput = document.querySelector('[data-atc-form] [name="id"]');
+
+  document.querySelectorAll('[data-option-index]').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+      var selections = [];
+      product.options.forEach(function(_, idx) {
+        var checked = document.querySelector('[data-option-index="' + idx + '"]:checked');
+        selections.push(checked ? checked.value : '');
+      });
+      var matched = product.variants.find(function(v) {
+        return v.options.every(function(opt, i) { return opt === selections[i]; });
+      });
+      if (matched && variantInput) variantInput.value = matched.id;
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Product main"
+}
+{% endschema %}

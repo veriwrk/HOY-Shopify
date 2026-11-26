@@ -1,0 +1,52 @@
+<header class="site-header" role="banner">
+  <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
+    {% if section.settings.logo %}
+      {{ section.settings.logo | image_url: width: 200 | image_tag: alt: shop.name, loading: 'eager' }}
+    {% else %}
+      H.O.Y.
+    {% endif %}
+  </a>
+
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    {% for link in linklists[section.settings.menu].links %}
+      <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>
+        {{ link.title }}
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="site-header__actions">
+    <button class="cart-toggle" aria-label="Open cart" data-cart-toggle>
+      Bag (<span data-cart-count>{{ cart.item_count }}</span>)
+    </button>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" aria-hidden="true" data-mobile-menu>
+  <button class="mobile-menu__close" aria-label="Close menu" data-menu-close>✕</button>
+  {% for link in linklists[section.settings.menu].links %}
+    <a href="{{ link.url }}">{{ link.title }}</a>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

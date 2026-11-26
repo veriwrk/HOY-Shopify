@@ -1,0 +1,21 @@
+<section class="brand-statement">
+  <div>
+    <p class="brand-statement__label">{{ section.settings.label }}</p>
+  </div>
+  <div>
+    <h2 class="brand-statement__heading">{{ section.settings.heading }}</h2>
+    <div class="brand-statement__body">{{ section.settings.body | newline_to_br }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand statement",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "The Standard" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Not a religion. A relationship. A standard. A reminder." },
+    { "type": "textarea", "id": "body", "label": "Body text", "default": "House of Yeshua exists for people who take their faith seriously but don't take themselves too seriously. We make goods that remind you who you belong to — and who you're becoming." }
+  ],
+  "presets": [{ "name": "Brand statement" }]
+}
+{% endschema %}

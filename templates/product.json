@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "product-main": {
+      "type": "product-main",
+      "settings": {}
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You might also like",
+        "limit": 4
+      }
+    }
+  },
+  "order": ["product-main", "product-recommendations"]
+}

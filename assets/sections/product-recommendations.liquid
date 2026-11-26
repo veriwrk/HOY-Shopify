@@ -1,0 +1,51 @@
+{% if section.settings.heading != blank %}
+<section class="product-recs page-width" data-product-recommendations data-product-id="{{ product.id }}" data-limit="{{ section.settings.limit }}">
+  <h2 class="product-recs__heading">{{ section.settings.heading }}</h2>
+  <div class="product-recs__grid" data-recs-grid></div>
+</section>
+{% endif %}
+
+<style>
+.product-recs { padding: 60px 20px; border-top: 1px solid var(--line-dark); }
+.product-recs__heading { font-size: clamp(1.2rem, 2.5vw, 1.8rem); margin-bottom: 32px; }
+.product-recs__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+</style>
+
+<script>
+(function() {
+  var section = document.querySelector('[data-product-recommendations]');
+  if (!section) return;
+  var productId = section.dataset.productId;
+  var limit = section.dataset.limit || 4;
+  var url = window.Shopify
+    ? '/recommendations/products.json?product_id=' + productId + '&limit=' + limit
+    : null;
+  if (!url) return;
+  fetch(url)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var grid = section.querySelector('[data-recs-grid]');
+      if (!grid || !data.products || data.products.length === 0) {
+        section.hidden = true; return;
+      }
+      grid.innerHTML = data.products.map(function(p) {
+        return '<a href="' + p.url + '" class="product-card">' +
+          '<img src="' + (p.featured_image || '') + '" alt="' + p.title + '" loading="lazy">' +
+          '<p class="product-card__title">' + p.title + '</p>' +
+          '<p class="product-card__price">' + (p.price / 100).toFixed(2) + '</p>' +
+          '</a>';
+      }).join('');
+    })
+    .catch(function() { section.hidden = true; });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You might also like" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

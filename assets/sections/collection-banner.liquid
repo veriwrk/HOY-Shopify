@@ -1,0 +1,28 @@
+<div class="collection-banner">
+  {% if collection.image %}
+    <div class="collection-banner__image">
+      <img src="{{ collection.image | image_url: width: 1600 }}" alt="{{ collection.image.alt | default: collection.title | escape }}" width="1600" height="600">
+    </div>
+  {% endif %}
+  <div class="collection-banner__text">
+    <h1 class="collection-banner__title">{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="collection-banner__desc">{{ collection.description }}</div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+.collection-banner { position: relative; min-height: 240px; display: flex; align-items: flex-end; overflow: hidden; background: var(--ink2); }
+.collection-banner__image { position: absolute; inset: 0; }
+.collection-banner__image img { width: 100%; height: 100%; object-fit: cover; opacity: .4; }
+.collection-banner__text { position: relative; z-index: 1; padding: 48px var(--gutter); color: var(--cream); }
+.collection-banner__title { font-size: clamp(2rem, 5vw, 4rem); margin: 0 0 12px; }
+.collection-banner__desc { max-width: 540px; opacity: .7; }
+</style>
+
+{% schema %}
+{
+  "name": "Collection banner"
+}
+{% endschema %}

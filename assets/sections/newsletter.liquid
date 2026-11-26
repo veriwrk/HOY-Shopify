@@ -1,0 +1,37 @@
+<section class="newsletter-section">
+  <div>
+    <h2 class="newsletter-section__heading">{{ section.settings.heading }}</h2>
+    {% if section.settings.subtext != blank %}
+      <p style="margin-top:16px;font-size:14px;opacity:.75;max-width:420px;line-height:1.6;">
+        {{ section.settings.subtext }}
+      </p>
+    {% endif %}
+  </div>
+  <div>
+    {% form 'customer', id: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter-form">
+        <input type="email" name="contact[email]" placeholder="{{ section.settings.placeholder }}" required>
+        <button type="submit">{{ section.settings.button_label }} →</button>
+      </div>
+      {% if form.posted_successfully? %}
+        <p style="font-size:12px;margin-top:12px;opacity:.7;letter-spacing:.1em;text-transform:uppercase;">
+          You're in. Welcome to the House.
+        </p>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Stay in the House." },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "New rooms, new drops, real conversations. No spam." },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "YOUR EMAIL" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "JOIN" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

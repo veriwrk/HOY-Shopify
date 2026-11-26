@@ -1,0 +1,160 @@
+{
+  "general": {
+    "password_page": {
+      "opening_soon": "Opening Soon",
+      "spread_the_word": "Spread the word",
+      "password_message": "Enter our store using the password below.",
+      "submit_password": "Enter",
+      "password": "Password"
+    },
+    "meta": {
+      "tags": "Tagged with"
+    },
+    "search": {
+      "placeholder": "Search",
+      "results": "results for",
+      "submit": "Search",
+      "no_results": "Your search for \"{{ terms }}\" did not yield any results."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "unit_price": "Unit price"
+    },
+    "general": {
+      "announcements": {
+        "include_taxes": "Tax included.",
+        "shipping": "Shipping calculated at checkout."
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Bag",
+      "empty": "Your bag is empty.",
+      "continue_browsing": "Continue shopping",
+      "update": "Update bag",
+      "checkout": "Checkout",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "note": "Note",
+      "note_placeholder": "How can we help?",
+      "shipping": "Shipping and taxes calculated at checkout."
+    },
+    "label": {
+      "increase_quantity": "Increase quantity for {{ product }}",
+      "decrease_quantity": "Decrease quantity for {{ product }}",
+      "remove": "Remove",
+      "quantity": "Quantity"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_products_collection_title": "All",
+      "items_with_count_one": "{{ count }} product",
+      "items_with_count_other": "{{ count }} products",
+      "from_prefix": "From"
+    }
+  },
+  "blogs": {
+    "general": {
+      "back_to_blog": "Back to blog"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name_placeholder": "Your name",
+      "email_placeholder": "Email address",
+      "message_placeholder": "Comment",
+      "post": "Post comment",
+      "moderated": "Comments are moderated and will appear if approved."
+    }
+  },
+  "forms": {
+    "contact": {
+      "post_button_label": "Send message"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "forgot_password": "Forgot your password?",
+      "sign_up": "Create an account",
+      "guest": "Continue as guest"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account"
+    },
+    "account": {
+      "title": "My account",
+      "details": "Account details",
+      "orders": "Order history",
+      "log_out": "Log out"
+    },
+    "orders": {
+      "title": "Order history",
+      "none": "You haven't placed any orders yet.",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country",
+      "province": "County",
+      "zip": "Postcode",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "confirm_delete": "Are you sure you want to delete this address?"
+    }
+  },
+  "pagination": {
+    "next": "Next →",
+    "previous": "← Previous"
+  },
+  "layout": {
+    "password_page": {
+      "enter_using_password": "Enter using password"
+    },
+    "header": {
+      "search": "Search",
+      "cart": "Bag",
+      "menu": "Menu"
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "placeholder": "Your email",
+    "button": "Subscribe",
+    "success": "You're in. Welcome to the room.",
+    "error": "Something went wrong. Please try again."
+  }
+}

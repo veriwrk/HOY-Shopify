@@ -1,0 +1,44 @@
+<section class="hero">
+  <div class="hero__bg">
+    <div class="hero__bg-left"></div>
+    <div class="hero__bg-right">
+      {% for i in (1..4) %}
+        {% assign img_key = 'wrap_image_' | append: i %}
+        {% if section.settings[img_key] %}
+          {{ section.settings[img_key] | image_url: width: 600 | image_tag: loading: 'eager', alt: 'House of Yeshua' }}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hero__copy">
+    {% if section.settings.eyebrow != blank %}
+      <div class="hero__eyebrow">{{ section.settings.eyebrow }}</div>
+    {% endif %}
+    <h1 class="hero__heading">{{ section.settings.heading }}</h1>
+    {% if section.settings.subtext != blank %}
+      <p class="hero__sub">{{ section.settings.subtext }}</p>
+    {% endif %}
+    <a href="{{ section.settings.cta_url }}" class="hero__cta">
+      {{ section.settings.cta_label }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow text", "default": "Christmas · Coming soon" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Faith goods for the bold believer." },
+    { "type": "textarea", "id": "subtext", "label": "Subtext" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Enter the House" },
+    { "type": "url", "id": "cta_url", "label": "Button link", "default": "#collections" },
+    { "type": "image_picker", "id": "wrap_image_1", "label": "Background image 1" },
+    { "type": "image_picker", "id": "wrap_image_2", "label": "Background image 2" },
+    { "type": "image_picker", "id": "wrap_image_3", "label": "Background image 3" },
+    { "type": "image_picker", "id": "wrap_image_4", "label": "Background image 4" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

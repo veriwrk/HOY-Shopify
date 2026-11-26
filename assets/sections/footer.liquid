@@ -1,0 +1,52 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__logo">
+    {% if section.settings.logo %}
+      {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name }}
+    {% else %}
+      H.O.Y.
+    {% endif %}
+  </div>
+
+  <div class="site-footer__grid">
+    <div>
+      <h5>Rooms</h5>
+      {% for link in linklists[section.settings.rooms_menu].links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+    <div>
+      <h5>Housekeeping</h5>
+      {% for link in linklists[section.settings.housekeeping_menu].links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+    <div>
+      <h5>Stay connected</h5>
+      {% form 'customer', id: 'footer-newsletter' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter-form" style="border-color:rgba(28,28,27,.3);">
+          <input type="email" name="contact[email]" placeholder="YOUR EMAIL"
+                 style="color:var(--ink);">
+          <button type="submit" style="color:var(--ink);">JOIN →</button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <span>{{ section.settings.tagline }}</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Footer logo" },
+    { "type": "link_list", "id": "rooms_menu", "label": "Rooms menu", "default": "footer-rooms" },
+    { "type": "link_list", "id": "housekeeping_menu", "label": "Housekeeping menu", "default": "footer-housekeeping" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "In my Father's house are many mansions." }
+  ]
+}
+{% endschema %}

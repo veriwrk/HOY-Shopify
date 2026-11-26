@@ -1,0 +1,26 @@
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {% assign items = section.settings.text | split: '✦' %}
+    {% for item in items %}
+      <span>{{ item | strip }}</span>&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;
+    {% endfor %}
+    {% for item in items %}
+      <span>{{ item | strip }}</span>&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ticker",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Ticker text (separate items with ✦)",
+      "default": "SAVED NOT SOFT ✦ SAME GRACE DIFFERENT STANDARD ✦ IN MY FATHER'S HOUSE ✦ YOU ARE INVITED"
+    }
+  ],
+  "presets": [{ "name": "Ticker" }]
+}
+{% endschema %}

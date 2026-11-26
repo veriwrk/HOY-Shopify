@@ -1,0 +1,52 @@
+<div class="cart-drawer__overlay" data-cart-overlay></div>
+
+<div class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" role="dialog" aria-modal="true">
+  <div class="cart-drawer__header">
+    <span class="cart-drawer__title">My Bag</span>
+    <button class="cart-drawer__close" aria-label="Close cart" data-cart-close>✕</button>
+  </div>
+
+  <div class="cart-drawer__body" data-cart-body>
+    {% if cart.item_count == 0 %}
+      <p class="cart-drawer__empty">Your bag is empty.</p>
+    {% else %}
+      {% for item in cart.items %}
+        <div class="cart-line" data-cart-line="{{ item.key }}">
+          <div class="cart-line__img">
+            {% if item.image %}
+              {{ item.image | image_url: width: 150 | image_tag: alt: item.title, loading: 'lazy' }}
+            {% endif %}
+          </div>
+          <div>
+            <div class="cart-line__name">{{ item.product.title }}</div>
+            <div class="cart-line__meta">
+              {% unless item.variant.title == 'Default Title' %}{{ item.variant.title }}{% endunless %}
+              · {{ item.price | money }}
+            </div>
+            <div class="cart-line__controls">
+              <input class="cart-line__qty" type="number" value="{{ item.quantity }}"
+                     min="0" data-line-qty="{{ item.key }}" aria-label="Quantity">
+              <button class="cart-line__remove" data-remove-line="{{ item.key }}">Remove</button>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="cart-drawer__footer">
+    <div class="cart-drawer__subtotal">
+      <span>Subtotal</span>
+      <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+    </div>
+    <p class="cart-drawer__shipping">Shipping calculated at checkout</p>
+    <a href="{{ routes.checkout_url }}" class="btn-checkout">Checkout</a>
+    <button class="btn-continue" data-cart-close>Continue shopping</button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer"
+}
+{% endschema %}

@@ -1,0 +1,124 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Dressed for the Kingdom",
+        "subtext": "Faith goods for the believer who takes both worlds seriously.",
+        "cta_text": "Shop the Collection",
+        "cta_url": "/collections/all"
+      }
+    },
+    "ticker": {
+      "type": "ticker",
+      "settings": {
+        "text": "New arrival — The Standard Tee ✦ Redeemed & Rowdy ✦ The Closet ✦ Sons of God ✦ House of Yeshua ✦"
+      }
+    },
+    "room-cards": {
+      "type": "room-cards",
+      "settings": {
+        "heading": "The Rooms"
+      },
+      "blocks": {
+        "room-1": {
+          "type": "room",
+          "settings": {
+            "number": "001",
+            "sub_label": "Apparel",
+            "name": "The Closet",
+            "description": "Bold threads built on scripture. Wear your faith loud.",
+            "theme": "cream",
+            "link": "/collections/the-closet"
+          }
+        },
+        "room-2": {
+          "type": "room",
+          "settings": {
+            "number": "002",
+            "sub_label": "Community",
+            "name": "Redeemed & Rowdy",
+            "description": "The rowdy ones. The redeemed ones. Find your room.",
+            "theme": "dark",
+            "link": "/pages/redeemed-and-rowdy"
+          }
+        },
+        "room-3": {
+          "type": "room",
+          "settings": {
+            "number": "003",
+            "sub_label": "Men",
+            "name": "Sons of God",
+            "description": "For the man walking in identity. Iron sharpens iron.",
+            "theme": "gold",
+            "link": "/pages/sons-of-god"
+          }
+        },
+        "room-4": {
+          "type": "room",
+          "settings": {
+            "number": "004",
+            "sub_label": "Coming Soon",
+            "name": "Room 4",
+            "description": "Something new is being prepared.",
+            "theme": "blue",
+            "link": ""
+          }
+        },
+        "room-5": {
+          "type": "room",
+          "settings": {
+            "number": "005",
+            "sub_label": "Coming Soon",
+            "name": "Room 5",
+            "description": "Stay tuned.",
+            "theme": "red",
+            "link": ""
+          }
+        }
+      },
+      "blocks_order": ["room-1", "room-2", "room-3", "room-4", "room-5"]
+    },
+    "product-grid": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "New Drops",
+        "collection": "all",
+        "limit": 8
+      }
+    },
+    "brand-statement": {
+      "type": "brand-statement",
+      "settings": {
+        "eyebrow": "The Standard",
+        "heading": "Built on something that lasts.",
+        "body": "Every piece in this house is made with intention. We don't do fast faith or fast fashion. This is about identity — who you are in Him, worn on the outside."
+      }
+    },
+    "manifesto": {
+      "type": "manifesto",
+      "settings": {
+        "scripture": "\"In my Father's house there are many rooms.\"",
+        "reference": "John 14:2",
+        "highlight_word": "rooms"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get in the room.",
+        "subtext": "Early access, new drops, community updates — straight to your inbox.",
+        "button_text": "Join"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ticker",
+    "room-cards",
+    "product-grid",
+    "brand-statement",
+    "manifesto",
+    "newsletter"
+  ]
+}

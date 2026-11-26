@@ -1,0 +1,89 @@
+<div class="cart-page page-width">
+  <h1 class="cart-page__title">Your Bag</h1>
+
+  {% if cart.item_count == 0 %}
+    <div class="cart-page__empty">
+      <p>Your bag is empty.</p>
+      <a href="/collections/all" class="btn btn--primary">Shop now</a>
+    </div>
+  {% else %}
+    <form action="/cart" method="post">
+      <div class="cart-page__items">
+        {% for item in cart.items %}
+          <div class="cart-page__item">
+            <a href="{{ item.url }}" class="cart-page__item-image">
+              {% if item.image %}
+                <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.image.alt | escape }}" width="100" height="100" loading="lazy">
+              {% endif %}
+            </a>
+            <div class="cart-page__item-details">
+              <a href="{{ item.url }}" class="cart-page__item-title">{{ item.product_title }}</a>
+              {% unless item.variant.title == 'Default Title' %}
+                <p class="cart-page__item-variant">{{ item.variant.title }}</p>
+              {% endunless %}
+              <div class="cart-page__qty">
+                <label for="qty_{{ item.index }}" class="sr-only">Quantity</label>
+                <input type="number" id="qty_{{ item.index }}" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" class="qty-input">
+              </div>
+            </div>
+            <div class="cart-page__item-price">
+              <span>{{ item.final_line_price | money }}</span>
+              <a href="{{ item.url_to_remove }}" class="cart-page__item-remove">Remove</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-page__footer">
+        <div class="cart-page__totals">
+          <div class="cart-page__subtotal">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-page__notice">Shipping and taxes calculated at checkout.</p>
+        </div>
+        <div class="cart-page__actions">
+          <button type="submit" name="update" class="btn btn--secondary">Update bag</button>
+          <button type="submit" name="checkout" class="btn btn--primary">Checkout</button>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+</div>
+
+<style>
+.cart-page { padding: 60px 20px 80px; }
+.cart-page__title { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 40px; }
+.cart-page__empty { text-align: center; padding: 60px 0; }
+.cart-page__empty p { font-size: 1.2rem; margin-bottom: 24px; opacity: .5; }
+.cart-page__items { border-top: 1px solid var(--line-dark); }
+.cart-page__item {
+  display: grid; grid-template-columns: 100px 1fr auto;
+  gap: 20px; padding: 24px 0;
+  border-bottom: 1px solid var(--line-dark);
+  align-items: start;
+}
+.cart-page__item-image img { display: block; width: 100px; height: 100px; object-fit: cover; }
+.cart-page__item-title { font-weight: 600; text-decoration: none; color: var(--ink); display: block; margin-bottom: 4px; }
+.cart-page__item-variant { font-size: .875rem; opacity: .5; }
+.cart-page__qty { margin-top: 12px; }
+.qty-input { width: 60px; padding: 6px 10px; border: 1.5px solid var(--line-dark); font-size: 1rem; text-align: center; }
+.cart-page__item-price { text-align: right; }
+.cart-page__item-remove { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; opacity: .4; margin-top: 8px; text-decoration: none; color: var(--ink); }
+.cart-page__item-remove:hover { opacity: 1; }
+.cart-page__footer { display: flex; justify-content: flex-end; padding-top: 32px; gap: 48px; }
+.cart-page__subtotal { display: flex; justify-content: space-between; gap: 40px; font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+.cart-page__notice { font-size: .8rem; opacity: .4; }
+.cart-page__actions { display: flex; flex-direction: column; gap: 12px; min-width: 200px; }
+@media (max-width: 600px) {
+  .cart-page__footer { flex-direction: column; }
+  .cart-page__item { grid-template-columns: 80px 1fr; }
+  .cart-page__item-price { grid-column: 2; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Cart"
+}
+{% endschema %}

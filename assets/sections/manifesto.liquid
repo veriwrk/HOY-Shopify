@@ -1,0 +1,24 @@
+<section class="manifesto">
+  <blockquote class="manifesto__quote">
+    {{ section.settings.quote | replace: section.settings.highlight, '<span>' | append: '</span>' }}
+  </blockquote>
+  <p class="manifesto__ref">{{ section.settings.reference }}</p>
+  {% if section.settings.cta != blank %}
+    <p style="margin-top:28px;font-size:clamp(28px,4vw,52px);letter-spacing:-.03em;font-family:Georgia,serif;">
+      {{ section.settings.cta }}
+    </p>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto / scripture",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "In my Father's house are many mansions." },
+    { "type": "text", "id": "highlight", "label": "Word(s) to highlight in acid green", "default": "mansions" },
+    { "type": "text", "id": "reference", "label": "Scripture reference", "default": "John 14:2 · KJV" },
+    { "type": "text", "id": "cta", "label": "Call to action line", "default": "You are invited." }
+  ],
+  "presets": [{ "name": "Manifesto / scripture" }]
+}
+{% endschema %}

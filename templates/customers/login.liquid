@@ -1,0 +1,28 @@
+{% layout 'theme' %}
+
+<div class="page-width page--narrow" style="padding: 80px 20px;">
+  <h1 class="page-title">Log in</h1>
+
+  {% form 'customer_login' %}
+    {{ form.errors | default_errors }}
+
+    <div class="field">
+      <label for="CustomerEmail">Email</label>
+      <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocapitalize="off">
+    </div>
+
+    <div class="field">
+      <label for="CustomerPassword">Password</label>
+      <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password">
+    </div>
+
+    <div class="field-actions">
+      <button type="submit" class="btn btn--primary">Log in</button>
+      <a href="#recover" id="RecoverPasswordLink">Forgot your password?</a>
+    </div>
+  {% endform %}
+
+  <p style="margin-top: 24px;">
+    New here? <a href="{{ routes.account_register_url }}">Create an account</a>
+  </p>
+</div>
